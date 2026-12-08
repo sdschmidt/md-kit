@@ -1,0 +1,41 @@
+<!-- md-kit light / dark toggle (HTML only). Sets data-theme on <html>;
+     base.css reads it. Without a saved choice the system setting is used. -->
+<script>
+(function () {
+  var KEY = 'md-kit-theme';
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  function current() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.createElement('button');
+    btn.id = 'theme-toggle';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Toggle dark mode');
+    function label() { btn.textContent = current() === 'dark' ? '☀️' : '\u{1F319}'; }
+    label();
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      label();
+    });
+    document.body.appendChild(btn);
+  });
+})();
+</script>
+<style>
+  #theme-toggle {
+    position: fixed; top: 0.75rem; right: 0.75rem; z-index: 1000;
+    font-size: 1.05rem; line-height: 1; padding: 0.35rem 0.5rem;
+    border: 1px solid var(--border, #ccc); border-radius: 6px;
+    background: var(--bg, #fff); color: var(--fg, #222); cursor: pointer;
+  }
+  @media print { #theme-toggle { display: none; } }
+</style>

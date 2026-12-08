@@ -1,0 +1,409 @@
+/* md-kit base style: neutral, no branding.
+   Used for the PDF (WeasyPrint) and the HTML pages.
+   A repo's theme/brand.css is loaded after this file and overrides it;
+   usually it only sets the variables below, a logo and fonts. */
+
+/* Colours and fonts */
+:root {
+    --font-body: "Open Sans", Aptos, Helvetica, sans-serif;
+    --font-heading: var(--font-body);
+    --font-code: "Courier New", monospace;
+
+    --bg: #ffffff;
+    --fg: #222222;
+    --fg-strong: #000000;
+    --fg-muted: #555555;
+    --accent: #1a6fb5;          /* links, date, rules, blockquote bar */
+    --border: #d0d0d0;
+    --table-head-bg: #000000;
+    --table-head-fg: #ffffff;
+    --table-stripe: #f9f9f9;
+    --code-bg: #f5f5f5;
+}
+
+/* Pages (PDF only) */
+@page {
+    size: A4;
+    margin: 30mm 25mm 30mm 25mm;
+    counter-increment: realpage;
+
+    @bottom-center {
+        content: counter(realpage);
+        font-family: var(--font-body);
+        font-size: 10px;
+        color: #000000;
+    }
+
+    @bottom-right {
+        content: string(commit);
+        font-family: var(--font-body);
+        font-size: 8px;
+        color: #888888;
+    }
+}
+
+@page frontmatter {
+    counter-increment: none;
+    @bottom-center {
+        content: none;
+    }
+}
+
+@page :first {
+    @top-right {
+        content: none;
+    }
+    @bottom-center {
+        content: none;
+    }
+}
+
+/* Title page */
+#title-block-header {
+    page: frontmatter;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+#title-block-header .title {
+    font-size: 42px !important;
+    font-weight: 300;
+    color: var(--fg-strong);
+    margin-bottom: 16px;
+    line-height: 1.2em;
+}
+
+#title-block-header .subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--fg-muted);
+    margin-bottom: 24px;
+}
+
+#title-block-header .summary {
+    text-align: left;
+    font-size: 14px;
+    color: var(--fg-muted);
+    margin-bottom: 24px;
+}
+
+#title-block-header .date {
+    font-size: 14px;
+    color: var(--accent);
+}
+
+/* Build commit hash (SHOW_COMMIT := yes), also shown in the footer */
+#title-block-header .commit {
+    string-set: commit content();
+    font-size: 11px;
+    color: var(--fg-muted);
+    margin-top: 4px;
+}
+
+#title-block-header .status {
+    font-size: 14px;
+    color: var(--fg-muted);
+    margin-top: 4px;
+}
+
+/* Table of Contents */
+nav#TOC {
+    page: frontmatter;
+    page-break-before: always;
+    page-break-after: always;
+}
+
+nav#TOC ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+nav#TOC > ul > li > ul {
+    padding-left: 24px;
+}
+
+/* Base */
+body {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5em;
+    color: var(--fg);
+    background: var(--bg);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    color: var(--fg-strong);
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    line-height: 1.25em;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+}
+
+h3, h4, h5, h6 {
+    font-size: 20px;
+}
+
+/* Paragraphs */
+p {
+    margin-bottom: 12px;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+/* Links */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* Horizontal rule */
+hr {
+    border: none;
+    border-top: 2px solid var(--accent);
+    margin: 24px 0;
+}
+
+/* Blockquotes */
+blockquote {
+    border-left: 4px solid var(--accent);
+    margin: 16px 10px;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+}
+
+blockquote p {
+    margin: 0;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 22px;
+    break-inside: auto;
+}
+
+th {
+    background: var(--table-head-bg);
+    color: var(--table-head-fg);
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+}
+
+td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(even) {
+    background: var(--table-stripe);
+}
+
+tr {
+    break-inside: avoid;
+}
+
+/* Keep a table's caption, header row and first row on the same page */
+thead, tbody tr:first-child {
+    break-inside: avoid;
+    break-after: avoid;
+}
+
+/* Bold text in tables */
+td strong {
+    font-weight: 700;
+}
+
+/* Lists */
+ul, ol {
+    margin: 8px 0;
+    padding-left: 24px;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+/* Code */
+code {
+    font-family: var(--font-code);
+    font-size: 14px;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+pre {
+    background: var(--code-bg);
+    padding: 16px;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+pre code {
+    padding: 0;
+    background: none;
+}
+
+/* Task lists (pandoc "- [ ]" / "- [x]") */
+ul.task-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul.task-list li label {
+    display: block;
+    padding-left: 24px;
+}
+
+ul.task-list input[type="checkbox"] {
+    float: left;
+    width: 12px;
+    height: 12px;
+    margin: 4px 0 0 -24px;
+}
+
+/* Images: scale to the page width */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin: 1em 0;
+}
+
+/* Captions (Harvard style): figures numbered below, tables numbered above */
+body {
+    counter-reset: figure table;
+}
+
+figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--fg-muted);
+    text-align: left;
+}
+
+figcaption::before {
+    counter-increment: figure;
+    content: "Figure " counter(figure) ". ";
+    font-weight: 700;
+    color: var(--fg);
+}
+
+table caption {
+    caption-side: top;
+    break-after: avoid;
+    padding-bottom: 6px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--fg-muted);
+    text-align: left;
+}
+
+table caption::before {
+    counter-increment: table;
+    content: "Table " counter(table) ". ";
+    font-weight: 700;
+    color: var(--fg);
+}
+
+/* HTML pages: a readable column instead of A4 pages */
+@media screen {
+    html {
+        background: var(--bg);
+    }
+
+    body {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 3.5rem 1.5rem 4rem;
+    }
+
+    #title-block-header {
+        display: block;
+        height: auto;
+        padding: 2rem 0 1.5rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+    }
+
+    nav#TOC {
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+    }
+
+    /* Index pages (scripts/gen-indexes.py) */
+    ul.md-kit-index {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    ul.md-kit-index li {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    ul.md-kit-index .meta {
+        display: block;
+        font-size: 12px;
+        color: var(--fg-muted);
+    }
+}
+
+/* Dark mode (HTML only). Follows the system setting, unless the toggle
+   button has set data-theme="light" or "dark" on <html>. A theme can
+   override the same variables inside the same two selectors. */
+@media screen {
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) {
+            --bg: #16181c;
+            --fg: #e2e2e2;
+            --fg-strong: #ffffff;
+            --fg-muted: #a6a6a6;
+            --accent: #6aa8e0;
+            --border: #3a3f47;
+            --table-head-bg: #2b2f36;
+            --table-head-fg: #ffffff;
+            --table-stripe: #1d2026;
+            --code-bg: #23262c;
+        }
+    }
+}
+
+@media screen {
+    html[data-theme="dark"] {
+        --bg: #16181c;
+        --fg: #e2e2e2;
+        --fg-strong: #ffffff;
+        --fg-muted: #a6a6a6;
+        --accent: #6aa8e0;
+        --border: #3a3f47;
+        --table-head-bg: #2b2f36;
+        --table-head-fg: #ffffff;
+        --table-stripe: #1d2026;
+        --code-bg: #23262c;
+    }
+}

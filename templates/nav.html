@@ -1,0 +1,40 @@
+<!-- md-kit navigation (HTML only): a link to the index of the current folder
+     (on index pages: to the parent folder), and a "PDF" button that downloads
+     the PDF built next to this page. Index pages without an index.md have no
+     PDF; gen-indexes.py marks them with data-no-pdf. -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (document.getElementById('site-nav')) return;
+  var body = document.body;
+  var file = location.pathname.split('/').pop() || 'index.html';
+  if (body.dataset.noPdf !== 'true') {
+    var pdf = document.createElement('a');
+    pdf.id = 'pdf-download';
+    pdf.href = file.replace(/\.html?$/, '') + '.pdf';
+    pdf.setAttribute('download', '');
+    pdf.title = 'Download this page as PDF';
+    pdf.textContent = '⬇ PDF';
+    body.appendChild(pdf);
+  }
+  if (body.dataset.root === 'true') return;
+  var nav = document.createElement('nav');
+  nav.id = 'site-nav';
+  var a = document.createElement('a');
+  a.href = file === 'index.html' ? '../index.html' : 'index.html';
+  a.textContent = file === 'index.html' ? '↑ Up' : '← Index';
+  nav.appendChild(a);
+  body.insertBefore(nav, body.firstChild);
+});
+</script>
+<style>
+  #site-nav { margin: 0 0 1rem 0; font-size: 0.9rem; }
+  #site-nav a { margin-right: 1rem; }
+  #pdf-download {
+    position: fixed; top: 0.75rem; right: 3.6rem; z-index: 1000;
+    font-size: 0.95rem; line-height: 1; padding: 0.45rem 0.6rem;
+    border: 1px solid var(--border, #ccc); border-radius: 6px;
+    background: var(--bg, #fff); color: var(--fg, #222); text-decoration: none;
+  }
+  #pdf-download:hover { border-color: var(--accent, #1a6fb5); color: var(--accent, #1a6fb5); }
+  @media print { #site-nav, #pdf-download { display: none; } }
+</style>
