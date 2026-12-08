@@ -21,6 +21,16 @@
     margin-bottom: 48px;
 }
 
+/* HTML only: browsers ignore image-resolution, so size the logo here */
+@media screen {
+    #title-block-header::before {
+        content: "";
+        width: 60px;
+        height: 46px;
+        background: url("logo.png") no-repeat left / contain;
+    }
+}
+
 /* Dark mode (HTML only): a lighter blue, and the black logo shown in white */
 @media screen {
     @media (prefers-color-scheme: dark) {
