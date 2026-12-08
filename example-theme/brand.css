@@ -1,0 +1,32 @@
+/* Example theme: a blue accent and a logo.
+   Copy this folder into a content repo as theme/ (THEME := theme).
+   Paths in url() are relative to this file. */
+
+:root {
+    --accent: #1d4ed8;
+}
+
+/* logo.png is 480 px wide; image-resolution shows it 60 px wide */
+@page {
+    @top-right {
+        content: url("logo.png");
+        image-resolution: 8dppx;
+    }
+}
+
+#title-block-header::before {
+    content: url("logo.png");
+    image-resolution: 8dppx;
+    display: block;
+    margin-bottom: 48px;
+}
+
+/* Dark mode (HTML only): a lighter blue, and the black logo shown in white */
+@media screen {
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) { --accent: #60a5fa; }
+        html:not([data-theme="light"]) #title-block-header::before { filter: invert(1); }
+    }
+    html[data-theme="dark"] { --accent: #60a5fa; }
+    html[data-theme="dark"] #title-block-header::before { filter: invert(1); }
+}
