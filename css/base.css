@@ -290,6 +290,13 @@ img {
 
 figure {
     margin: 1em 0;
+    /* Keep an image and its caption on the same page */
+    break-inside: avoid;
+}
+
+/* Keep a heading with the text that follows it */
+h1, h2, h3, h4 {
+    break-after: avoid;
 }
 
 /* Captions (Harvard style): figures numbered below, tables numbered above */
