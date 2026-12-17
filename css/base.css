@@ -270,16 +270,24 @@ ul.task-list {
     padding-left: 0;
 }
 
+/* Keep each task on one page: the checkbox stays with its text */
+ul.task-list li {
+    break-inside: avoid;
+}
+
 ul.task-list li label {
     display: block;
+    position: relative;
     padding-left: 24px;
 }
 
 ul.task-list input[type="checkbox"] {
-    float: left;
+    position: absolute;
+    left: 0;
+    top: 4px;
     width: 12px;
     height: 12px;
-    margin: 4px 0 0 -24px;
+    margin: 0;
 }
 
 /* Images: scale to the page width */
