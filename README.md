@@ -145,7 +145,7 @@ Every `.md` file is built, except files in `kit/` (and any other copy of md-kit)
 - **Self-contained pages.** Each `.html` file has its CSS, images and logo embedded, so it opens on its own and can be sent as a single file.
 - **Links between reports.** A link to another report, `[Funding brief](tp-extension-funding-brief.md)`, points to the `.html` page in the HTML version. External links are not changed.
 - **Index pages.** Every folder in `build/` gets an `index.html` that lists its pages (title, subtitle, date) and subfolders. Open `build/index.html` to start. If a folder has its own `index.md`, its content is shown above the list, and the index page gets a PDF as well.
-- **Navigation.** Each page links back to its folder's index (index pages link to the parent folder), and has a **PDF** button that downloads the PDF of the same page.
+- **Navigation.** Each page links back to its folder's index (index pages link to the parent folder), and has a **PDF** button that opens the PDF of the same page in a new tab.
 - **Light / dark.** The button top right switches between light and dark. Without a choice, the system setting is used; the choice is remembered in the browser.
 - **`make serve`** listens on 127.0.0.1 only, so the pages are not visible to other machines on the network. It rebuilds by running `make all` every 2 seconds; make only rebuilds what changed, so no file watcher is needed. Reload the page in the browser after a change.
 

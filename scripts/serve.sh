@@ -9,7 +9,7 @@
 #
 # The rebuild is a plain loop that runs `make all` every 2 seconds; make only
 # rebuilds what changed, so this costs almost nothing and needs no file watcher.
-# PDFs are rebuilt too, so the PDF button never downloads an outdated file.
+# PDFs are rebuilt too, so the PDF button never opens an outdated file.
 # WeasyPrint's CSS warnings are filtered out; errors still show.
 # The server listens on 127.0.0.1 only, so the pages are not visible on the network.
 set -eu

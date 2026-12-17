@@ -1,6 +1,6 @@
 <!-- md-kit navigation (HTML only): a link to the index of the current folder
-     (on index pages: to the parent folder), and a "PDF" button that downloads
-     the PDF built next to this page. Index pages without an index.md have no
+     (on index pages: to the parent folder), and a "PDF" button that opens
+     the PDF built next to this page in a new tab. Index pages without an index.md have no
      PDF; gen-indexes.py marks them with data-no-pdf. -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -11,9 +11,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var pdf = document.createElement('a');
     pdf.id = 'pdf-download';
     pdf.href = file.replace(/\.html?$/, '') + '.pdf';
-    pdf.setAttribute('download', '');
-    pdf.title = 'Download this page as PDF';
-    pdf.textContent = '⬇ PDF';
+    pdf.target = '_blank';
+    pdf.rel = 'noopener';
+    pdf.title = 'Open this page as PDF in a new tab';
+    pdf.textContent = '📄 PDF';
     body.appendChild(pdf);
   }
   if (body.dataset.root === 'true') return;
